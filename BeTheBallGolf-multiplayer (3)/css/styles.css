@@ -1,0 +1,274 @@
+/* All the game's colours, menus, HUD and buttons */
+
+:root {
+  color-scheme: dark;
+  --bg: #0f1a14;
+  --panel: #16251d;
+  --ink: #f3f7ee;
+  --mut: #9fb5a6;
+  --acc: #ffd23f;
+  --line: #2f4a3a;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    15px/1.4 system-ui,
+    sans-serif;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.ov {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: #0b130fe6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(12px, env(safe-area-inset-top)) 12px;
+  overflow: auto;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 20px;
+  width: min(460px, 100%);
+  max-height: 100%;
+  overflow: auto;
+}
+h1 {
+  margin: 0 0 4px;
+  font-size: 26px;
+}
+h2 {
+  margin: 0 0 10px;
+}
+p {
+  color: var(--mut);
+  margin: 6px 0;
+}
+input,
+select,
+button {
+  font: inherit;
+  padding: 11px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: #0e1913;
+  color: var(--ink);
+  width: 100%;
+  margin: 5px 0;
+}
+button {
+  background: #24402f;
+  cursor: pointer;
+  font-weight: 700;
+}
+button.go {
+  background: var(--acc);
+  color: #1b1500;
+  border: 0;
+}
+button:active {
+  transform: scale(0.98);
+}
+.row {
+  display: flex;
+  gap: 8px;
+}
+.row > * {
+  flex: 1;
+}
+.pl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+}
+.dot {
+  box-shadow: 0 0 0 1px #0008;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+}
+#hud {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 10px;
+  pointer-events: none;
+}
+#hud > * {
+  pointer-events: auto;
+}
+#info {
+  background: #0b130fb8;
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+#info b {
+  color: var(--acc);
+}
+#tools {
+  display: flex;
+  gap: 6px;
+}
+#tools button {
+  width: auto;
+  margin: 0;
+  padding: 8px 11px;
+}
+#ctl {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10;
+  padding: 10px 14px max(14px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+#bar {
+  width: min(520px, 100%);
+  height: 26px;
+  border-radius: 13px;
+  background: #0b130fcc;
+  border: 2px solid #fff6;
+  overflow: hidden;
+}
+#fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, #3bceac, #ffd23f, #ff5a5f);
+}
+#hit {
+  width: min(520px, 100%);
+  padding: 16px;
+  font-size: 17px;
+  background: var(--acc);
+  color: #1b1500;
+  border: 0;
+  touch-action: none;
+}
+#lb {
+  position: fixed;
+  left: 10px;
+  top: 122px;
+  z-index: 9;
+  background: #0b130fb8;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 13px;
+  max-width: 62vw;
+}
+#toast {
+  position: fixed;
+  left: 50%;
+  top: 22%;
+  transform: translateX(-50%);
+  z-index: 15;
+  background: #0b130fdd;
+  padding: 10px 18px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 20px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+  text-align: center;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+td,
+th {
+  padding: 5px 6px;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+td:first-child,
+th:first-child {
+  text-align: left;
+}
+.ph {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+.ph b {
+  color: var(--acc);
+}
+.done b {
+  color: #3bceac;
+}
+[hidden] {
+  display: none !important;
+}
+
+/* Accessibility settings */
+body.contrast .card, body.contrast button, body.contrast #info { background: #000; color: #fff; border: 2px solid #fff; }
+body.big .card, body.big #info, body.big button, body.big #toast { font-size: 120%; }
+
+/* Cartoon menu and HUD style */
+button, input, select { border-radius: 14px; font-weight: 700; }
+button { box-shadow: 0 4px 0 #0005; transition: transform .1s; }
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(3px); box-shadow: 0 1px 0 #0005; }
+.card { border: 4px solid #ffffff38; border-radius: 26px; box-shadow: 0 12px 40px #0007; }
+#info { background: #1c1148dd; color: #fff; border-radius: 22px; padding: 10px 18px; font-weight: 800; }
+#bar { height: 22px; border: 3px solid #fff; border-radius: 14px; overflow: hidden; }
+#fill { background: linear-gradient(90deg, #52e04a, #ffd23f, #ff4a4a); background-size: 100vw 100%; }
+
+/* Mobile controls */
+html, body { overflow: hidden; overscroll-behavior: none; }
+#c { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#tools { display: flex; gap: 4px; }
+#tools button { width: auto; margin: 0; padding: 4px 9px; font-size: 12px; box-shadow: none; }
+#info, body.big #info { font-size: 12px; padding: 5px 10px; border-radius: 12px; max-width: 55vw; }
+#bar { display: none; }
+#hit { position: fixed; right: calc(18px + env(safe-area-inset-right, 0px)); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); width: 92px; height: 92px; margin: 0; padding: 0; border-radius: 50%; background: #ff4a4a; color: #fff; border: 4px solid #fff; font-size: 16px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+#hit:hover, #hit:active { transform: none; }
+#lf { position: fixed; left: 12px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); font-size: 12px; }
+#ctl { pointer-events: none; padding: 0; }
+#hit, #lf { pointer-events: auto; }
+
+/* Phone fit */
+html, body { position: fixed; inset: 0; width: 100%; height: 100%; }
+.ov, .ov * { touch-action: pan-y; }
+.card { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+input, select, body.big input { font-size: 16px; }
+input { user-select: text; -webkit-user-select: text; }
+#hud { padding-left: max(10px, env(safe-area-inset-left)); padding-right: max(10px, env(safe-area-inset-right)); }
+#lf { left: max(12px, env(safe-area-inset-left)); width: auto; max-width: 55vw; }
+#tools button { min-height: 34px; }
+#invite { background: #3bceac; color: #06251c; }
+@media (max-height: 500px) {
+  .ov { padding: 6px; }
+  .card { padding: 12px; width: min(600px, 100%); }
+  h1 { font-size: 20px; } p { font-size: 13px; }
+  input, select, button { padding: 8px 10px; margin: 3px 0; }
+  #lb { top: 64px; font-size: 11px; }
+}

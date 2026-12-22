@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Be The Ball Golf</title>
+    <meta
+      name="claude:search"
+      content="Be The Ball Golf is a browser golf game where you play as the ball itself, with a power bar, a first-person ball camera, pass-and-play for friends, local accounts, a scoreboard and a ten-phase roadmap. It resembles mini golf and Golf It."
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⛳</text></svg>"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <canvas id="c"></canvas>
+
+    <div class="ov" id="login">
+      <div class="card">
+        <h1>⛳ Be The Ball</h1>
+        <p>You are the golf ball. Charge the power bar, aim, and roll.</p>
+        <input id="un" placeholder="Player name" maxlength="14" autocomplete="username" /><input
+          id="pw"
+          type="password"
+          placeholder="PIN (4+ characters)"
+          autocomplete="current-password"
+        />
+        <div class="row">
+          <button class="go" id="bl">Log in</button><button id="bc">Create account</button>
+        </div>
+        <p id="lm" style="color: #ff8a8a"></p>
+        <p>Accounts are saved on this device for now. Cloud accounts arrive in Phase 3.</p>
+      </div>
+    </div>
+
+    <div class="ov" id="setup" hidden>
+      <div class="card">
+        <h2>Tee up</h2>
+        <div id="plist"></div>
+        <div class="row">
+          <input id="gn" placeholder="Add a friend (guest name)" maxlength="14" /><button
+            id="ga"
+            style="flex: 0 0 90px"
+          >
+            Add
+          </button>
+        </div>
+        <select id="gm">
+          <option value="stroke">Stroke play</option>
+          <option value="match">Match play (holes won)</option>
+          <option value="skins">Skins (ties carry over)</option>
+          <option value="speed">Speed golf (time costs strokes)</option>
+          <option value="daily">Daily challenge (3 holes, solo)</option>
+        </select>
+        <p id="gd"></p>
+        <select id="nh">
+          <option value="3">3 holes</option>
+          <option value="9" selected>9 holes</option>
+        </select>
+        <div class="row">
+          <input id="rc" placeholder="Room code" maxlength="8" /><button id="rj" style="flex: 0 0 80px">
+            Join
+          </button>
+        </div>
+        <button id="rn">Create online room</button>
+        <div id="lob"></div>
+        <button class="go" id="start">Start round</button>
+        <p>
+          Same device: friends take turns. Online: make a room, share the code, and everyone races the same
+          course on their own device.
+        </p>
+        <div class="row">
+          <button id="pf">Profile</button><button id="sh">Shop</button><button id="rm1">Roadmap</button
+          ><button id="lo">Log out</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="hud" hidden>
+      <div id="info"></div>
+      <div id="tools">
+        <button id="cam">Camera</button><button id="sb">Scores</button><button id="mn">Menu</button>
+      </div>
+    </div>
+    <div id="ctl" hidden>
+      <button id="lf" style="width: auto; margin: 0; padding: 8px 16px">Shot: ROLL</button>
+      <div id="bar"><div id="fill"></div></div>
+      <button id="hit">HOLD to charge · RELEASE to hit</button>
+    </div>
+    <div id="lb" hidden></div>
+    <div id="toast"></div>
+    <div class="ov" id="panel" hidden><div class="card" id="pc"></div></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Game files: keep this order -->
+    <script src="js/01-helpers.js"></script>
+    <script src="js/02-roadmap.js"></script>
+    <script src="js/03-state.js"></script>
+    <script src="js/04-login-and-setup.js"></script>
+    <script src="js/05-ui-panels.js"></script>
+    <script src="js/06-game-modes.js"></script>
+    <script src="js/07-cloud-save.js"></script>
+    <script src="js/08-progression-and-shop.js"></script>
+    <script src="js/09-trails.js"></script>
+    <script src="js/10-online-rooms.js"></script>
+    <script src="js/11-course-builder.js"></script>
+    <script src="js/12-ball.js"></script>
+    <script src="js/13-rounds-and-scores.js"></script>
+    <script src="js/14-controls.js"></script>
+    <script src="js/15-physics.js"></script>
+    <script src="js/16-main-loop.js"></script>
+<script src="js/17-audio-weather.js"></script>
+<script src="js/18-competitive.js"></script>
+<script src="js/19-settings.js"></script>
+<script src="js/20-graphics.js"></script>
+<script src="js/21-mobile.js"></script>
+<script src="js/22-cup.js"></script>
+<script src="js/23-pro-physics.js"></script>
+<script src="js/24-course-life.js"></script>
+  <script src="js/25-fit-invite.js"></script>
+  <script src="js/26-multiplayer.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: be-the-ball-golf
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: cd server && npm install
+    startCommand: node server/server.js
+    healthCheckPath: /health
